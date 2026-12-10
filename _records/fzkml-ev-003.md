@@ -37,6 +37,9 @@ slip:
   notes:
     - Test-stub runs never fill a cell.
     - A QEMU result is never reported as a hardware result.
+product:
+  path: status/
+  label: "Status by revision"
 ---
 
 ## Read it yourself

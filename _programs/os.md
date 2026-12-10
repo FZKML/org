@@ -10,6 +10,9 @@ notes:
     body: A QEMU result is never reported as a hardware result.
   - label: No bare-metal claim
     body: This site makes no statement of hardware compatibility. The repository forbids one without retained evidence.
+product:
+  path: architecture/#standalone-os
+  label: "Architecture: the proposed standalone OS"
 ---
 
 ## Today, emulator, roadmap
