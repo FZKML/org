@@ -5,6 +5,7 @@ layout: default
 {%- capture notes -%}
 <div class="note"><div class="note__label">Checked at revision</div><p><a href="{{ src.repo }}/tree/{{ src.rev }}">{{ src.name | split: "/" | last }}@{{ src.short }}</a><br>reviewed {{ src.audited_on }}</p></div>
 {%- for n in page.notes %}{% include note.html label=n.label body=n.body %}{% endfor -%}
+{%- if page.product %}<div class="note"><div class="note__label">On FZKML.com</div><p><a href="{{ site.product_url }}{{ page.product.path }}">{{ page.product.label }} &#8599;</a></p></div>{% endif -%}
 {%- endcapture -%}
 {%- capture eyebrow %}<a href="{{ '/research/' | relative_url }}">Research</a> · Program {{ page.program }}{% endcapture -%}
 {% include pagehead.html eyebrow=eyebrow title=page.title lede=page.lede notes=notes %}

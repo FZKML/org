@@ -10,6 +10,9 @@ notes:
     body: Hosted research on synthetic inputs. Not externally audited.
   - label: Who supplies the keys
     body: Trust anchors (authority, issuer and recipient verifying keys) come from the operator of the run.
+product:
+  path: architecture/#hosted-protocol
+  label: "Architecture: the hosted protocol"
 ---
 
 ## What exists at this revision
