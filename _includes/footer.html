@@ -1,0 +1,20 @@
+<footer class="site-footer">
+  <div class="wrap site-footer__cols">
+    <div class="site-footer__about">
+      <div class="site-footer__brand">{% include mark.svg size=26 color="#8DE3CA" %}<span>FZKML</span></div>
+      <p>Federated Zero-Knowledge Machine Learning. An open research organization. A research prototype: synthetic inputs, no external audit, no production claim.</p>
+      <p class="site-footer__cite">Claims on this site cite fzkml@{{ site.data.sources.protocol.short }} and fzkml-os@{{ site.data.sources.os.short }}.</p>
+    </div>
+    {%- for col in site.data.navigation.footer %}
+    <nav aria-label="{{ col.title }}">
+      <h2>{{ col.title }}</h2>
+      <ul>
+        {%- for l in col.links %}
+        <li><a href="{% if l.external %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}">{{ l.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- endfor %}
+  </div>
+  <div class="wrap site-footer__base">No trackers &middot; no third-party requests &middot; no live telemetry &middot; this site never asks for your data.</div>
+</footer>

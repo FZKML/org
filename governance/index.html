@@ -1,0 +1,79 @@
+---
+title: Governance
+description: Who decides, who reviews and what is still missing, taken from GOVERNANCE.md, MAINTAINERS.md, CONTRIBUTING.md and SECURITY.md.
+permalink: /governance/
+section: governance
+---
+{%- assign p = site.data.sources.protocol -%}
+{%- capture notes -%}
+<div class="note"><div class="note__label">Sources</div><p>{% include src.html repo="protocol" path="GOVERNANCE.md" %}<br>{% include src.html repo="protocol" path="MAINTAINERS.md" %}<br>{% include src.html repo="protocol" path="CONTRIBUTING.md" %}<br>{% include src.html repo="protocol" path="SECURITY.md" %}<br>at fzkml@{{ p.short }}</p></div>
+{%- endcapture -%}
+{% include pagehead.html eyebrow="Governance" title="Who decides, who reviews, and what is still missing." lede="FZKML is currently maintained by one person. The rules below are taken from the repository&rsquo;s governance files. They include a requirement for independent review that has not yet been met, and the record says so." notes=notes %}
+
+{%- capture n %}{% include note.html label="Why one name" body="Only one person has a recorded, consented role. This page does not list anyone else." %}{% endcapture %}
+{% include section-start.html id="roles" eyebrow="Roles" title="The people and the empty seats." %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Roles">
+<table>
+  <thead><tr><th scope="col">Role</th><th scope="col">Who</th><th scope="col">Responsibilities</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+    {%- for r in site.data.roles %}
+    <tr><th scope="row">{{ r.role }}</th><td>{{ r.who }}{% if r.account %}<br><a href="https://github.com/{{ r.account }}">@{{ r.account }}</a>{% endif %}</td><td>{{ r.responsibilities }}</td><td>{% if r.status %}{% include chip.html status=r.status %}{% else %}{{ r.status_text }}{% endif %}</td></tr>
+    {%- endfor %}
+  </tbody>
+</table>
+</div>
+<p class="small">&ldquo;No other person or team is represented as having consented.&rdquo; Maintainer availability is best effort; there is no staffed response-time commitment. Source: {% include src.html repo="protocol" path="MAINTAINERS.md" %}.</p>
+{% include section-end.html notes=n %}
+
+{% include section-start.html id="decisions" eyebrow="Decisions" title="How a change is accepted." %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Decision rules">
+<table>
+  <thead><tr><th scope="col">Kind of change</th><th scope="col">What it needs</th></tr></thead>
+  <tbody>
+    {%- for d in site.data.decisions %}
+    <tr><th scope="row">{{ d.kind }}</th><td>{{ d.needs }}</td></tr>
+    {%- endfor %}
+  </tbody>
+</table>
+</div>
+<p class="small">Source: {% include src.html repo="protocol" path="GOVERNANCE.md" %}.</p>
+{% include section-end.html %}
+
+{%- capture n %}{% include note.html label="Why this is on the page" body="A governance page that listed only what works would not be worth trusting." %}{% endcapture %}
+{% include section-start.html id="gap" eyebrow="Known gap" title="Independent review is required and not yet in place." %}
+<div class="callout">
+  <div>{% include chip.html status="pending" %}</div>
+  <p>Decision record DEC-2, dated 2026-12-04, states that no independent reviewer had been appointed, and that the maintainer&rsquo;s review of workflow changes and of the OS-27 and OS-28 protocol designs did not satisfy the independent-review requirement.</p>
+  <p>Releases need documented approval from a qualified independent reviewer. No version has been released.</p>
+</div>
+<p class="strong-link"><a href="{{ '/participate/#review' | relative_url }}">Offer independent review</a></p>
+{% include section-end.html notes=n %}
+
+{% include section-start.html id="contributing" eyebrow="Contributing" title="The terms of contribution." %}
+<div class="grid" style="--min: 230px">
+  <div class="card"><h3>Licence</h3><p>Original code and documentation are contributed under the applicable path licence, normally Apache-2.0.</p></div>
+  <div class="card"><h3>Sign-off</h3><p>Each commit carries a Signed-off-by trailer certifying the Developer Certificate of Origin 1.1. It is not a copyright assignment.</p></div>
+  <div class="card"><h3>No CLA</h3><p>No contributor licence agreement or rights transfer is in place.</p></div>
+  <div class="card"><h3>Evidence</h3><p>Pull requests link validation commands, actual artifacts, failures and untested conditions.</p></div>
+</div>
+<p class="small">Source: {% include src.html repo="protocol" path="CONTRIBUTING.md" %}.</p>
+{% include section-end.html %}
+
+{% include section-start.html id="security" eyebrow="Security" title="Private reporting, honestly described." %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Security policy summary">
+<table>
+  <thead><tr><th scope="col">Topic</th><th scope="col">What the policy says</th></tr></thead>
+  <tbody>
+    {%- for s in site.data.security %}
+    <tr><th scope="row">{{ s.topic }}</th><td>{{ s.says }}</td></tr>
+    {%- endfor %}
+  </tbody>
+</table>
+</div>
+<p class="small">Sources: {% include src.html repo="protocol" path="SECURITY.md" text="fzkml SECURITY.md" %}, {% include src.html repo="os" path="SECURITY.md" text="fzkml-os SECURITY.md" %}. <a href="{{ '/participate/#security' | relative_url }}">How to report</a>.</p>
+{% include section-end.html %}
+
+{% include section-start.html id="continuity" eyebrow="Continuity" title="Succession and pilots." %}
+<p>If the sole maintainer is unavailable, releases pause. Contributors may propose a successor or maintain a clearly labelled fork, but cannot claim existing authority without an authorized transfer.</p>
+<p>No multi-institution trial or scale claim starts until the maintainer signs the pilot-readiness checklist, which names participating institutions, an independent reviewer and an incident owner. A complete checklist is an administrative record, not a security or privacy finding.</p>
+{% include section-end.html %}

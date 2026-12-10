@@ -1,0 +1,9 @@
+# Source: GOVERNANCE.md, "Authority and decisions".
+- kind: Routine
+  needs: A pull request with passing checks and documented validation. A sole maintainer may review their own routine work and must record that review.
+- kind: Protocol, cryptography, privacy, learning validity, provenance policy, review controls
+  needs: A public design issue stating alternatives, assumptions, affected claims, validation plan and rationale.
+- kind: Security-sensitive
+  needs: Approval by a qualified reviewer independent of the author, recorded with the reviewed revision, scope and decision before merging.
+- kind: Contested protocol decisions
+  needs: Objections are recorded and independent domain review is sought. Without adequate review or consensus, existing behaviour is kept and the change deferred.

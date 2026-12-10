@@ -1,0 +1,6 @@
+<section{% if include.id %} id="{{ include.id }}" aria-labelledby="{{ include.id }}-h"{% endif %} class="section">
+  <div class="wrap">
+    <div class="section__inner split">
+      <div class="split__main">
+        <p class="eyebrow">{{ include.eyebrow }}</p>
+        <h2{% if include.id %} id="{{ include.id }}-h"{% endif %}>{{ include.title }}</h2>

@@ -1,0 +1,13 @@
+<div class="wrap">
+  <div class="pagehead split">
+    <div class="split__main">
+      <p class="eyebrow">{{ include.eyebrow }}</p>
+      <h1 class="display">{{ include.title }}</h1>
+      <p class="lede">{{ include.lede }}</p>
+      {{ include.actions }}
+    </div>
+    {%- if include.notes %}
+    <aside class="split__notes" aria-label="Marginal notes">{{ include.notes }}</aside>
+    {%- endif %}
+  </div>
+</div>

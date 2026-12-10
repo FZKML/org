@@ -1,0 +1,26 @@
+# Revisions this site's claims were checked against. Change a revision only
+# after re-checking every claim that cites it (see README.md).
+protocol:
+  name: FZKML/fzkml
+  rev: b61d7c34571c4ecd7cd6971026c462001f6f684b
+  short: b61d7c3
+  audited_on: 2026-12-10
+  repo: https://github.com/FZKML/fzkml
+  blob: https://github.com/FZKML/fzkml/blob/b61d7c34571c4ecd7cd6971026c462001f6f684b/
+  tree: https://github.com/FZKML/fzkml/tree/b61d7c34571c4ecd7cd6971026c462001f6f684b/
+  new_issue: https://github.com/FZKML/fzkml/issues/new/choose
+  private_report: https://github.com/FZKML/fzkml/security/advisories/new
+os:
+  name: FZKML/fzkml-os
+  rev: de44e1d98a37eb71629df074492273cc420f1327
+  short: de44e1d
+  audited_on: 2026-12-10
+  repo: https://github.com/FZKML/fzkml-os
+  blob: https://github.com/FZKML/fzkml-os/blob/de44e1d98a37eb71629df074492273cc420f1327/
+  tree: https://github.com/FZKML/fzkml-os/tree/de44e1d98a37eb71629df074492273cc420f1327/
+  new_issue: https://github.com/FZKML/fzkml-os/issues/new/choose
+fixture_pin:
+  rev: 780e723eda17f0198998748f124d0825c4a1d0cd
+  short: 780e723
+  pinned_on: 2026-12-07
+  files: 16

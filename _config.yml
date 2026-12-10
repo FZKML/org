@@ -1,0 +1,42 @@
+title: FZKML
+tagline: An open research organization for verifiable collaboration
+description: >-
+  FZKML is an open research organization studying how independent participants
+  can check a shared AI computation. Research prototype; not audited.
+url: https://fzkml.org
+baseurl: ""
+lang: en
+product_url: https://fzkml.com/
+github_org: https://github.com/FZKML
+
+collections:
+  programs:
+    output: true
+    permalink: /research/:name/
+  records:
+    output: true
+    permalink: /evidence/:name/
+
+defaults:
+  - scope: { path: "", type: programs }
+    values: { layout: program, section: research }
+  - scope: { path: "", type: records }
+    values: { layout: record, section: evidence }
+  - scope: { path: "" }
+    values: { layout: default }
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts: { disable: true }
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - node_modules
+  - scripts

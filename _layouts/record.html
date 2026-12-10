@@ -1,0 +1,48 @@
+---
+layout: default
+---
+{%- assign src = site.data.sources[page.repo] -%}
+{%- capture notes -%}
+<div class="chips">{% include chip.html status=page.status %}{% if page.synthetic %}{% include chip.html status="synthetic" %}{% endif %}</div>
+<div class="note"><div class="note__label">Checked at revision</div><p><a href="{{ src.repo }}/tree/{{ src.rev }}">{{ src.name | split: "/" | last }}@{{ src.short }}</a><br>recorded {{ page.checked_on }}</p></div>
+{% include note.html label="Environment" body=page.environment %}
+{%- endcapture -%}
+{%- capture eyebrow %}<a href="{{ '/evidence/' | relative_url }}">Evidence record</a> · {{ page.record_id }}{% endcapture -%}
+{% include pagehead.html eyebrow=eyebrow title=page.title lede=page.summary notes=notes %}
+<div class="wrap doc">
+  <div class="prose">
+    <h2 id="summary">The record in four fields</h2>
+    <dl class="record__fields">
+      <div><dt>Claim</dt><dd>{{ page.claim }}</dd></div>
+      <div><dt>What was checked</dt><dd>{{ page.checked }}</dd></div>
+      <div><dt>Assumptions</dt><dd>{{ page.assumptions }}</dd></div>
+      <div><dt>Revision</dt><dd><a class="mono" href="{{ src.repo }}/tree/{{ src.rev }}">{{ src.name | split: "/" | last }}@{{ src.short }}</a><br>checked {{ page.checked_on }}</dd></div>
+    </dl>
+    <h2 id="output">Recorded output</h2>
+    <div class="slip-wrap">{% include slip.html record=page %}</div>
+{{ content }}
+    {%- if page.not_established %}
+    <h2 id="limits">What this record does not show</h2>
+    <div class="grid" style="--min: 240px">
+      {%- for item in page.not_established %}
+      <div class="card card--plain"><div>{% include chip.html status="not_established" %}</div><p>{{ item }}</p></div>
+      {%- endfor %}
+    </div>
+    {%- if page.limits_note %}<p class="small">{{ page.limits_note }}</p>{% endif %}
+    {%- endif %}
+    {%- if page.sources %}
+    <h2 id="sources">Sources at this revision</h2>
+    <ul>
+      {%- for s in page.sources %}
+      <li>{% include src.html repo=s.repo path=s.path %}{% if s.note %}: {{ s.note }}{% endif %}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <h2 id="challenge">Disagree with this record?</h2>
+    <p>Re-run the commands at the revision above. If your result differs, open an issue in {{ src.name }} that names this record ({{ page.record_id }}), your commit, your commands and your output.</p>
+    <div class="actions actions--tight">
+      <a class="btn btn--primary" href="{{ src.new_issue }}">Open an issue</a>
+      <a class="btn" href="{{ '/participate/#challenge' | relative_url }}">How challenges are handled</a>
+    </div>
+  </div>
+</div>

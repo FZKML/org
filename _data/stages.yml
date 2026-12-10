@@ -1,0 +1,13 @@
+# The three stages are never merged into one claim.
+- stage: Hosted synthetic research
+  status: today
+  exists: A local deterministic round on three synthetic clients, proofs and a receipt verifier, run on an ordinary host.
+  missing: Real data, production training, a privacy guarantee.
+- stage: Emulator work
+  status: emulator
+  exists: EFI and BIOS test stubs booted under pinned QEMU, including expected failure and timeout cases.
+  missing: A kernel run. Stub records never fill a test-matrix cell.
+- stage: Standalone operating system
+  status: roadmap
+  exists: A kernel that links for x86_64-unknown-none and halts, plus written decisions.
+  missing: Any boot on hardware. Every hardware cell is pending.

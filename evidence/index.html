@@ -1,0 +1,42 @@
+---
+title: Evidence
+description: Evidence records state one narrow claim, what was checked, the assumptions, the exact revision, and how to contest the result.
+permalink: /evidence/
+section: evidence
+---
+{%- capture notes -%}
+{% include note.html label="Reading a status" body="Reproduced: re-run for this site at the cited revision.<br>Pending: no result exists.<br>Not established: outside what the check covers." %}
+{% include note.html label="Inputs" body="Every record here uses synthetic fixtures. None involves real training data." %}
+{% include note.html label="Not independent" body="The re-runs were made while preparing this site. They are not an independent audit." %}
+{%- endcapture -%}
+{% include pagehead.html eyebrow="Evidence" title="Records a reader can re-run." lede="Each record states one narrow claim, what was checked, the assumptions it rests on and the exact revision. Each also says what the check does not establish, and how to contest it." notes=notes %}
+
+{% include section-start.html id="records" eyebrow="Records" title="Three entries, one of them an absence." %}
+{%- assign records = site.records | sort: "order" %}
+{%- for r in records %}
+{% include record-card.html record=r %}
+{%- endfor %}
+{% include section-end.html %}
+
+{% include section-start.html id="anatomy" eyebrow="Anatomy" title="How a record is laid out." %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Fields of an evidence record">
+<table>
+  <thead><tr><th scope="col">Field</th><th scope="col">Question it answers</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Claim</th><td>What, exactly, is being asserted? One sentence.</td></tr>
+    <tr><th scope="row">What was checked</th><td>Which files, relation or behaviour did the check cover?</td></tr>
+    <tr><th scope="row">Assumptions</th><td>Who supplied the keys? What was trusted without proof?</td></tr>
+    <tr><th scope="row">Revision</th><td>Which commit, and on what date?</td></tr>
+    <tr><th scope="row">Not established</th><td>What would a reader be wrong to conclude from a pass?</td></tr>
+    <tr><th scope="row">Reproduce</th><td>Which commands re-run the check?</td></tr>
+    <tr><th scope="row">Challenge</th><td>Where does a disagreement go, and what happens to it?</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="small">The same layout is used for evidence entries on FZKML.com.</p>
+{% include section-end.html %}
+
+{% include section-start.html id="boundaries" eyebrow="Boundaries" title="What these records are not." %}
+<p>They are engineering checks within a stated scope. They are not an audit, a security review, a performance study or a scientific result. The protocol repository says the same of its own CI: it validates engineering properties only within its test scope.</p>
+<p class="strong-link"><a href="{{ '/participate/#challenge' | relative_url }}">How to challenge a record</a></p>
+{% include section-end.html %}

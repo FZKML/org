@@ -1,0 +1,66 @@
+---
+title: Participate
+description: How to challenge a finding, contribute work, review independently, cite the software and report a vulnerability privately.
+permalink: /participate/
+section: participate
+---
+{%- assign p = site.data.sources.protocol -%}
+{%- assign o = site.data.sources.os -%}
+{%- capture notes %}{% include note.html label="Before you start" body="Inputs are synthetic. Do not send private datasets or credentials through any route." %}{% endcapture -%}
+{% include pagehead.html eyebrow="Participate" title="Read it, re-run it, contest it, improve it." lede="The project is small and its review seats are open. The most useful contribution today is an independent check of something this site says." notes=notes %}
+
+{%- capture n %}{% include note.html label="If it is a vulnerability" body="Do not open a public issue. Use the private route below." %}{% endcapture %}
+{% include section-start.html id="challenge" eyebrow="Challenge a finding" title="How an outsider contests a record." %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Steps to challenge a finding">
+<table>
+  <thead><tr><th scope="col">Step</th><th scope="col">What you do</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">1. Pick</th><td>Choose an <a href="{{ '/evidence/' | relative_url }}">evidence record</a> and note its ID and revision.</td><td>The record lists its commands and assumptions.</td></tr>
+    <tr><th scope="row">2. Re-run</th><td>Check out the cited commit and run the listed commands.</td><td>You get the same result, or you do not.</td></tr>
+    <tr><th scope="row">3. Report</th><td>Open an issue naming the record ID, your commit, commands, output and what differs.</td><td>The issue is public and stays in the history.</td></tr>
+    <tr><th scope="row">4. Resolution</th><td>Take part in the discussion on the issue.</td><td>Objections are recorded. Negative results and refutations remain in the record.</td></tr>
+    <tr><th scope="row">5. If contested</th><td>Ask for independent domain review.</td><td>Without adequate review or consensus, existing behaviour is kept and the change deferred.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="actions actions--tight">
+  <a class="btn btn--primary" href="{{ p.new_issue }}">Open an issue in FZKML/fzkml</a>
+  <a class="btn" href="{{ '/evidence/' | relative_url }}">Browse evidence records</a>
+</div>
+<p class="small" style="margin-top:16px">Rules behind steps 4 and 5: {% include src.html repo="protocol" path="docs/CHARTER.md" text="charter, &ldquo;Claims and evidence&rdquo;" %} and {% include src.html repo="protocol" path="GOVERNANCE.md" text="governance, &ldquo;Authority and decisions&rdquo;" %}.</p>
+{% include section-end.html notes=n %}
+
+{% include section-start.html id="contribute" eyebrow="Contribute" title="Propose and submit work." %}
+<div class="grid" style="--min: 240px">
+  <div class="card"><span class="num">01</span><h3>Open an issue</h3><p>Describe the problem, the affected claim IDs and your intended validation.</p><p><a href="{{ p.new_issue }}">Protocol issue</a> · <a href="{{ o.new_issue }}">OS issue</a></p></div>
+  <div class="card"><span class="num">02</span><h3>Claim it</h3><p>Assign yourself and comment with the branch and scope. Check existing claims first.</p></div>
+  <div class="card"><span class="num">03</span><h3>Sign off and submit</h3><p>Send a focused pull request. Every commit needs a DCO sign-off.</p></div>
+</div>
+<pre tabindex="0"><code>git config user.name 'Your Name'
+git config user.email 'your-public-email@example.org'
+git commit -s</code></pre>
+<p class="small">Full terms: {% include src.html repo="protocol" path="CONTRIBUTING.md" %} and, for the operating system, {% include src.html repo="os" path="CONTRIBUTING.md" text="its own guide" %}.</p>
+{% include section-end.html %}
+
+{%- capture n %}{% include note.html label="Status" body="Independent domain reviewers: not yet appointed." %}{% endcapture %}
+{% include section-start.html id="review" eyebrow="Review independently" title="The open seat." %}
+<p>Security-sensitive changes and releases require a qualified reviewer who is independent of the author. None is appointed. If you work in cryptography, privacy, federated learning or systems, a recorded review of a single pull request is a meaningful contribution.</p>
+<p class="small">A reviewer joins only with explicit consent and a recorded appointment decision. This site will not list a reviewer before that record exists. Start by <a href="{{ p.new_issue }}">opening an issue</a> stating the domain you can review.</p>
+{% include section-end.html notes=n %}
+
+{% include section-start.html id="cite" eyebrow="Cite" title="Cite the exact commit." %}
+<p>No version has been released and there is no DOI. Cite the software by commit and access date.</p>
+<pre tabindex="0"><code>Lauzier, G. FZKML — Federated Zero-Knowledge Machine Learning [software].
+Commit {{ p.rev }}.
+{{ p.repo }} (accessed YYYY-MM-DD).</code></pre>
+<p class="small">Source: {% include src.html repo="protocol" path="CITATION.cff" %} and {% include src.html repo="protocol" path="docs/CREDIT.md" text="the credit policy" %}. Software credit does not confer paper authorship.</p>
+{% include section-end.html %}
+
+{% include section-start.html id="security" eyebrow="Report a vulnerability privately" title="Never in a public issue." %}
+<p>Use one of the two private routes in the security policy. Describe the affected commit, reproduction, impact and assumptions. Email is not end-to-end encrypted.</p>
+<div class="actions actions--tight">
+  <a class="btn btn--primary" href="{{ p.private_report }}">Open a private report on GitHub</a>
+  <a class="btn" href="{{ p.blob }}SECURITY.md">Read the security policy</a>
+</div>
+<p class="small" style="margin-top:16px">Responses are best effort with no promised turnaround. Delivery of the GitHub form to the maintainer has not yet been verified with a test report; the policy gives an email address as the primary route. Reports about FZKML OS use the same route.</p>
+{% include section-end.html %}

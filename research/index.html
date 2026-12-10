@@ -1,0 +1,45 @@
+---
+title: Research
+description: Two linked research programs, protocol research and operating-system engineering, with the maturity of each stated separately.
+permalink: /research/
+section: research
+---
+{%- assign p = site.data.sources.protocol -%}
+{%- assign o = site.data.sources.os -%}
+{%- assign pin = site.data.sources.fixture_pin -%}
+{%- capture notes %}{% include status-note.html %}{% endcapture -%}
+{% include pagehead.html eyebrow="Research" title="Two programs. One direction of dependency." lede="The protocol program asks what can be proved about a federated round. The operating-system program asks what it would take to run and verify such work on a system built for it. They share test vectors, and nothing else is assumed." notes=notes %}
+
+{% include section-start.html id="programs" eyebrow="Programs" title="Protocol and operating system." %}
+<div class="grid" style="--min: 320px">
+  <article class="card"><p class="eyebrow">Program A</p><h3>Protocol research</h3><p>Specifications, an exact numeric contract, a local Groth16 research proof, a private-witness transition candidate, and a verifier for receipts and receipt chains.</p><div class="chips">{% include chip.html status="today" %}</div><span class="mono small">{{ p.name }} @ {{ p.short }}</span><div><a class="btn btn--primary" href="{{ '/research/protocol/' | relative_url }}">Protocol program</a></div></article>
+  <article class="card"><p class="eyebrow">Program B</p><h3>Operating-system engineering</h3><p>A Rust-first microkernel workspace, a QEMU harness that boots test stubs, a host-side verifier probe and a test matrix whose kernel cells are all pending.</p><div class="chips">{% include chip.html status="emulator" %}{% include chip.html status="roadmap" %}</div><span class="mono small">{{ o.name }} @ {{ o.short }}</span><div><a class="btn btn--primary" href="{{ '/research/os/' | relative_url }}">Operating-system program</a></div></article>
+</div>
+{% include section-end.html %}
+
+{% include section-start.html id="link" eyebrow="How they connect" title="A pinned fixture set, consumed one way." %}
+<p>The operating-system repository imports the pilot-a1 vectors byte for byte from the protocol repository at a pinned commit, and checks them against that commit in CI. The protocol repository never depends on the operating system.</p>
+<div class="grid" style="--min: 240px">
+  <div class="card"><p class="eyebrow">Upstream</p><h3>FZKML/fzkml</h3><p>Owns specifications, Python references, test vectors and the hosted runtime.</p></div>
+  <div class="card"><p class="eyebrow eyebrow--pending">Pinned import</p><h3>pilot-a1 fixtures</h3><p>{{ pin.files }} files at commit {{ pin.short }}, pinned {{ pin.pinned_on }}. The manifest is identical at the audited revision {{ p.short }}.</p></div>
+  <div class="card"><p class="eyebrow">Downstream</p><h3>FZKML/fzkml-os</h3><p>Owns loaders, kernel, drivers, services and images. Consumes; is never consumed.</p></div>
+</div>
+<p class="small">Sources: {% include src.html repo="os" path="fixtures/pilot-a1/PIN" %}, {% include src.html repo="os" path="fixtures/pilot-a1/README.md" text="fixtures readme" %}, {% include src.html repo="os" path="docs/adr/0001-scope-and-independence.md" text="ADR 0001" %}.</p>
+{% include section-end.html %}
+
+{% include section-start.html id="maturity" eyebrow="Maturity" title="Three stages, never merged into one." %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Maturity by stage">
+<table>
+  <thead><tr><th scope="col">Stage</th><th scope="col">Status</th><th scope="col">What exists</th><th scope="col">What does not</th></tr></thead>
+  <tbody>
+    {%- for s in site.data.stages %}
+    <tr><th scope="row">{{ s.stage }}</th><td>{% include chip.html status=s.status %}</td><td>{{ s.exists }}</td><td>{{ s.missing }}</td></tr>
+    {%- endfor %}
+  </tbody>
+</table>
+</div>
+{% include section-end.html %}
+
+{% include section-start.html id="path" eyebrow="From protocols to reproducible evidence" title="Specify, implement, reproduce." %}
+{% include tiles.html %}
+{% include section-end.html %}

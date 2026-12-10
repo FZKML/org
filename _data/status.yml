@@ -1,0 +1,10 @@
+# Every status is shown as a text label; colour is secondary.
+reproduced: { label: Reproduced, class: chip--ok }
+checked: { label: Checked, class: chip--ok }
+today: { label: Available today, class: chip--ok }
+emulator: { label: "Emulator, test stubs only", class: chip--pending }
+pending: { label: Pending, class: chip--pending }
+open: { label: Open seat, class: chip--pending }
+roadmap: { label: Roadmap, class: chip--muted }
+not_established: { label: Not established, class: chip--no }
+synthetic: { label: Synthetic inputs, class: "" }

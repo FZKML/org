@@ -1,76 +1,74 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080f1a">
-  <meta name="description" content="FZKML is an open research project exploring verifiable federated machine learning with zero-knowledge proofs.">
-  <link rel="canonical" href="https://fzkml.org/">
-  <title>FZKML — Federated Zero-Knowledge Machine Learning</title>
-  <style>
-    :root{color-scheme:dark;--bg:#080f1a;--surface:#101d2e;--border:#26384a;--text:#f0f6fb;--muted:#a8bdcc;--accent:#8ef0d4;--blue:#9acaff}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse 80% 55% at 60% -15%,#1b4550 0%,transparent 75%),var(--bg);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}
-    a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#fff}a:focus-visible{outline:3px solid var(--accent);outline-offset:5px;border-radius:3px}
-    .wrap{width:min(1080px,calc(100% - 48px));margin:0 auto}.skip{position:absolute;left:-10000px;top:auto}.skip:focus{left:20px;top:20px;z-index:10;padding:8px 14px;background:#fff;color:#080f1a}
-    .header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0}.brand{display:inline-flex;align-items:center;gap:12px;font-size:1.15rem;font-weight:760;letter-spacing:.06em;text-decoration:none;color:#fff}.brand svg{width:36px;height:36px}.nav{display:flex;gap:23px;flex-wrap:wrap}.nav a{color:var(--muted);font-size:.9rem;text-decoration:none}.nav a:hover{color:#fff}
-    .hero{padding:98px 0 85px;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:45px}.eyebrow{font:700 .75rem/1.3 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(2.6rem,5.8vw,5.4rem);line-height:1.08;letter-spacing:-.055em;margin:18px 0 24px;max-width:780px}h1 span{color:var(--accent)}.lead{color:#c4d4dd;font-size:1.16rem;max-width:640px}.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 20px}.btn{display:inline-block;border:1px solid #567c80;padding:13px 20px;border-radius:9px;font-size:.94rem;font-weight:700;text-decoration:none;transition:transform .2s,border-color .2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--accent);color:#051b1b;border-color:var(--accent)}.primary:hover{color:#051b1b;background:#b4f9e5}.secondary{color:#e3f1f7}.secondary:hover{color:#fff;border-color:#e3f1f7}
-    .mark{width:min(100%,350px);margin:auto;filter:drop-shadow(0 12px 60px #37787944)}
-    .note{margin:0 0 90px;padding:18px 22px;background:#122437;border-left:3px solid var(--accent);color:#d0dfe6;border-radius:0 8px 8px 0;font-size:.93rem}
-    h2{font-size:clamp(1.65rem,3.6vw,2.4rem);letter-spacing:-.035em;line-height:1.2}.section{padding:0 0 86px}.section>p{color:var(--muted);max-width:720px;margin-bottom:26px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{display:flex;flex-direction:column;min-height:220px;padding:25px;border:1px solid var(--border);background:linear-gradient(140deg,#132436,#0d1726);border-radius:15px}.tile .num{color:var(--accent);font:700 .72rem system-ui;letter-spacing:.14em}.tile h3{margin:22px 0 7px;font-size:1.18rem}.tile p{margin:0 0 22px;color:var(--muted);font-size:.94rem}.tile a{margin-top:auto;font-weight:600;font-size:.91rem}
-    .open{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 32px;background:linear-gradient(115deg,#163342,#142035);border:1px solid #295366;border-radius:15px}.open h2{margin:0 0 5px}.open p{margin:0;color:#d0dee4}.footer{border-top:1px solid var(--border);margin-top:83px;padding:26px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px;color:var(--muted);font-size:.86rem}
-    @media(max-width:800px){.hero{grid-template-columns:1fr;padding:65px 0 40px}.mark{max-width:240px;grid-row:1}.grid{grid-template-columns:1fr}.tile{min-height:0}.open{align-items:flex-start;flex-direction:column}.note{margin-bottom:70px}}
-    @media(max-width:520px){.wrap{width:min(100% - 32px,1080px)}.header{align-items:flex-start;flex-direction:column}.nav{gap:16px}h1{font-size:clamp(2.4rem,11vw,3.5rem)}.hero{padding-top:46px}.mark{max-width:190px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
-  </style>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="wrap">
-    <header class="header">
-      <a class="brand" href="/" aria-label="FZKML home">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke="#8ef0d4" stroke-width="2.5"/><path d="M32 13 49 22.5v19L32 51 15 41.5v-19L32 13Z" stroke="#9acaff" stroke-width="2"/><path d="M15 22.5 32 32l17-9.5M32 32v19" stroke="#9acaff" stroke-width="2"/></svg>
-        FZKML
-      </a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#research">Research</a>
-        <a href="https://github.com/FZKML/fzkml">Code</a>
-        <a href="https://github.com/FZKML/fzkml/wiki">Wiki</a>
-        <a href="https://github.com/FZKML/fzkml/discussions">Discussions</a>
-      </nav>
-    </header>
-    <main id="main">
-      <section class="hero" aria-labelledby="hero-heading">
-        <div>
-          <div class="eyebrow">Open research · Verifiable collaboration</div>
-          <h1 id="hero-heading">Machine learning with <span>verifiable trust.</span></h1>
-          <p class="lead">FZKML explores federated machine learning with zero-knowledge proofs: how multiple participants might collaborate, verify specified computations, and study privacy without centralizing raw training datasets.</p>
-          <div class="cta">
-            <a class="btn primary" href="https://github.com/FZKML/fzkml">Explore the research repository</a>
-            <a class="btn secondary" href="https://github.com/FZKML/fzkml/blob/main/docs/CHARTER.md">Read the charter</a>
-          </div>
-        </div>
-        <svg class="mark" viewBox="0 0 350 350" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A wireframe cube seen from its corner, enclosed by a privacy circle">
-          <circle cx="175" cy="175" r="145" stroke="#8ef0d4" stroke-width="2"/>
-          <circle cx="175" cy="175" r="131" stroke="#8ef0d4" stroke-opacity=".13" stroke-width="17"/>
-          <path d="M175 67 265 119v109l-90 53-90-53V119l90-52Z" fill="#163648" fill-opacity=".35" stroke="#9acaff" stroke-width="3"/>
-          <path d="m85 119 90 54 90-54M175 173v108" stroke="#8ef0d4" stroke-width="3"/>
-          <circle cx="175" cy="173" r="8" fill="#8ef0d4"/><circle cx="85" cy="119" r="5" fill="#9acaff"/><circle cx="265" cy="119" r="5" fill="#9acaff"/>
-        </svg>
-      </section>
-      <aside class="note" aria-label="Project status"><strong>Research status:</strong> FZKML is a research prototype, not an audited production system. Its published examples use synthetic data; privacy, security, scalability, and performance claims require independent validation.</aside>
-      <section id="research" class="section" aria-labelledby="research-heading">
-        <div class="eyebrow">What we're investigating</div>
-        <h2 id="research-heading">From protocols to reproducible evidence</h2>
-        <p>The open repository brings protocol specifications, reference implementations, tests, experiments, and evidence together for independent review.</p>
-        <div class="grid">
-          <article class="tile"><div class="num">01 / SPECIFY</div><h3>Protocols &amp; proofs</h3><p>Formalize what a federated computation should prove, and the assumptions behind it.</p><a href="https://github.com/FZKML/fzkml/tree/main/specs">Explore specifications →</a></article>
-          <article class="tile"><div class="num">02 / IMPLEMENT</div><h3>Rust &amp; Python</h3><p>Compare cryptographic prototypes and independent arithmetic references against explicit contracts.</p><a href="https://github.com/FZKML/fzkml/blob/main/docs/LANGUAGE-IMPLEMENTATION.md">Read implementation notes →</a></article>
-          <article class="tile"><div class="num">03 / REPRODUCE</div><h3>Tests &amp; evidence</h3><p>Track claims against synthetic fixtures, limitations, and reproducible research workflows.</p><a href="https://github.com/FZKML/fzkml/tree/main/experiments">Explore experiments →</a></article>
-        </div>
-      </section>
-      <section class="open" aria-labelledby="open-heading"><div><div class="eyebrow">Built in the open</div><h2 id="open-heading">Review, question, contribute.</h2><p>Join the research discussion, examine code, or help strengthen the evidence.</p></div><a class="btn secondary" href="https://github.com/FZKML">Visit FZKML on GitHub</a></section>
-    </main>
-    <footer class="footer"><span>FZKML · Federated Zero-Knowledge Machine Learning</span><span>Research prototype · <a href="https://github.com/FZKML/fzkml/blob/main/SECURITY.md">Security reporting</a></span></footer>
-  </div>
-</body>
-</html>
+---
+title: An open research organization for verifiable collaboration
+description: FZKML brings protocol research and operating-system engineering together to study how independent participants can check a shared AI computation.
+section: home
+---
+{%- assign p = site.data.sources.protocol -%}
+{%- assign o = site.data.sources.os -%}
+{%- capture hero_notes -%}
+{% include status-note.html %}
+{% include note.html label="Built for trust" body="Every claim on this site names what was checked, under which assumptions, and at what revision." %}
+<div class="note"><div class="note__label">Revisions cited</div><p>fzkml@{{ p.short }}<br>fzkml-os@{{ o.short }}</p></div>
+{%- endcapture -%}
+{%- capture hero_actions -%}
+<div class="actions"><a class="btn btn--primary" href="{{ '/research/' | relative_url }}">Explore the research</a><a class="btn" href="{{ '/participate/' | relative_url }}">Contribute</a></div>
+{%- endcapture -%}
+{% include pagehead.html eyebrow="Open research · Federated Zero-Knowledge Machine Learning" title="An open research organization for verifiable collaboration." lede="FZKML brings protocol research and operating-system engineering together to study how independent participants can check a shared AI computation." actions=hero_actions notes=hero_notes %}
+
+{%- capture n %}{% include note.html label="Ambition, not a claim" body="&ldquo;A Collaborative Privacy OS for the age of AI&rdquo; names where the work is headed. It does not describe software that exists today." %}{% endcapture %}
+{% include section-start.html id="mission" eyebrow="01 · Mission" title="Make trust something a reader can inspect." %}
+<p>Collaborative machine learning asks participants to rely on computations they did not run. FZKML studies what a verifier can establish about such a computation, and writes down what it cannot.</p>
+<p>The work is public, the people responsible for it are named, and independent review is treated as a requirement that is either met and recorded, or openly marked as missing.</p>
+<div class="grid" style="--min: 240px">
+  <div class="card"><span class="num">01</span><h3>What was checked</h3><p>The exact relation, file set or behaviour that a check covers.</p></div>
+  <div class="card"><span class="num">02</span><h3>Under which assumptions</h3><p>Who supplied the keys, what the setup was, what stays outside the proof.</p></div>
+  <div class="card"><span class="num">03</span><h3>At what revision</h3><p>A commit permalink, so the claim can be re-run and contested.</p></div>
+</div>
+{% include section-end.html notes=n %}
+
+{%- capture n %}{% include note.html label="Three things kept apart" body="1. Hosted research on synthetic inputs: available today.<br>2. Emulator work: harness test stubs only.<br>3. Standalone OS on hardware: roadmap, no result yet." %}{% endcapture %}
+{% include section-start.html id="research" eyebrow="02 · Research" title="Two programs, linked in one direction." %}
+<p>The protocol program defines what is proved and publishes the vectors. The operating-system program consumes those vectors at a pinned revision. The protocol has no dependency on the operating system.</p>
+<div class="grid" style="--min: 300px">
+  <article class="card"><p class="eyebrow">Program A</p><h3>Protocol</h3><p>Specifications, Rust and Python reference implementations, test vectors and a receipt verifier for a small, exact federated round.</p><div class="chips">{% include chip.html status="today" %}</div><span class="mono small">{{ p.name }} @ {{ p.short }}</span><p class="strong-link"><a href="{{ '/research/protocol/' | relative_url }}">Protocol program</a></p></article>
+  <article class="card"><p class="eyebrow">Program B</p><h3>Operating system</h3><p>A Rust microkernel project. Today the kernel links and halts; only test stubs boot under QEMU. Hardware results are pending.</p><div class="chips">{% include chip.html status="emulator" %}{% include chip.html status="roadmap" %}</div><span class="mono small">{{ o.name }} @ {{ o.short }}</span><p class="strong-link"><a href="{{ '/research/os/' | relative_url }}">Operating-system program</a></p></article>
+</div>
+<p class="flow">fzkml &rarr; pilot-a1 fixtures, pinned at {{ site.data.sources.fixture_pin.short }} &rarr; fzkml-os &nbsp;·&nbsp; no arrow runs back</p>
+{% include section-end.html notes=n %}
+
+{% include section-start.html id="evidence-path" eyebrow="03 · From protocols to reproducible evidence" title="Specify, implement, reproduce." %}
+<p>The open repository brings protocol specifications, reference implementations, tests, experiments and evidence together for independent review.</p>
+{% include tiles.html %}
+{% include section-end.html %}
+
+{%- capture n %}{% include note.html label="What acceptance means" body="An accepted receipt shows consistency with the trust anchors that were supplied. Establishing the authority of those anchors is a separate question." %}{% endcapture %}
+{% include section-start.html id="evidence" eyebrow="04 · Evidence" title="One record, readable end to end." %}
+<p>An evidence record states a narrow claim and shows how to re-run the check. This one covers the public test vectors that both programs rely on.</p>
+{%- assign first = site.records | sort: "order" | first %}
+{% include record-card.html record=first %}
+<p class="strong-link"><a href="{{ '/evidence/' | relative_url }}">All evidence records</a></p>
+{% include section-end.html notes=n %}
+
+{%- capture n %}{% include note.html label="No endorsements" body="This site lists no institutional members, partners or affiliations, because the public record names none." %}{% endcapture %}
+{% include section-start.html id="people" eyebrow="05 · People" title="Who makes, governs and reviews the work." %}
+<p>Roles are listed only where a public record supports them. Empty seats are shown as empty.</p>
+<div class="grid" style="--min: 250px">
+  <div class="card"><p class="eyebrow">Makes and maintains</p><h3>Guillaume Lauzier</h3><p>Founding maintainer: routine review, release sign-off, conduct handling, vulnerability triage.</p><span class="mono small">Source: {% include src.html repo="protocol" path="MAINTAINERS.md" %}</span></div>
+  <div class="card"><p class="eyebrow eyebrow--pending">Reviews independently</p><h3>Independent domain reviewers</h3><p>Not yet appointed. Security-sensitive changes wait for a qualified reviewer who is independent of the author.</p><div class="chips">{% include chip.html status="open" %}</div></div>
+  <div class="card"><p class="eyebrow">Contributes</p><h3>Contributors</h3><p>Anyone may propose work under Apache-2.0 with a Developer Certificate of Origin sign-off. There is no contributor licence agreement.</p><span class="mono small">Source: {% include src.html repo="protocol" path="CONTRIBUTING.md" %}</span></div>
+</div>
+<p class="strong-link"><a href="{{ '/governance/' | relative_url }}">How decisions are made</a></p>
+{% include section-end.html notes=n %}
+
+{% include section-start.html id="participate" eyebrow="06 · Participate" title="Read it, re-run it, contest it." %}
+<div class="grid" style="--min: 220px">
+  <div class="card"><h3>Challenge a finding</h3><p>Re-run a record at its revision and open an issue naming what differs.</p><p><a href="{{ '/participate/#challenge' | relative_url }}">How to challenge</a></p></div>
+  <div class="card"><h3>Contribute work</h3><p>Open an issue with the affected claims and your validation plan.</p><p><a href="{{ '/participate/#contribute' | relative_url }}">How to contribute</a></p></div>
+  <div class="card"><h3>Report privately</h3><p>Security reports go through a private route, never a public issue.</p><p><a href="{{ '/participate/#security' | relative_url }}">Private reporting</a></p></div>
+  <div class="card"><h3>Cite the software</h3><p>Cite the exact commit you used, with an access date.</p><p><a href="{{ '/participate/#cite' | relative_url }}">Citation</a></p></div>
+</div>
+<div class="band">
+  <div class="band__text"><p class="eyebrow">The product</p><p class="band__title">Looking for the product direction?</p><p>FZKML.com presents the Collaborative Privacy OS. This site covers the research and the people behind it.</p></div>
+  <a class="btn btn--on-ink" href="{{ site.product_url }}">Visit FZKML.com</a>
+</div>
+{% include section-end.html %}
