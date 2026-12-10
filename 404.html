@@ -1,0 +1,17 @@
+---
+title: Page not found
+description: This page is not in the record.
+permalink: /404.html
+sitemap: false
+noindex: true
+---
+{% include pagehead.html eyebrow="404 · Not found" title="This page is not in the record." lede="The address may have changed when the site moved from a single page to separate routes. Nothing was lost; it has probably moved." %}
+<div class="wrap doc">
+  <div class="grid" style="--min: 220px">
+    <div class="card"><h3>Research</h3><p><a href="{{ '/research/' | relative_url }}">Programs and maturity</a></p></div>
+    <div class="card"><h3>Evidence</h3><p><a href="{{ '/evidence/' | relative_url }}">Records you can re-run</a></p></div>
+    <div class="card"><h3>Governance</h3><p><a href="{{ '/governance/' | relative_url }}">Roles and decisions</a></p></div>
+    <div class="card"><h3>Participate</h3><p><a href="{{ '/participate/' | relative_url }}">Challenge, contribute, cite</a></p></div>
+  </div>
+  <div class="actions"><a class="btn btn--primary" href="{{ '/' | relative_url }}">Return to the home page</a></div>
+</div>

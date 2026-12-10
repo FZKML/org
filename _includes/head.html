@@ -1,0 +1,21 @@
+{%- assign page_title = page.title | default: site.tagline -%}
+{%- assign desc = page.description | default: site.description | strip_newlines -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url == "/" %}FZKML — {{ site.tagline }}{% else %}{{ page_title }} — FZKML{% endif %}</title>
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta name="theme-color" content="#101B24">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FZKML">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/img/og.png' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- if page.noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-600-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">

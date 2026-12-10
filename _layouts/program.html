@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- assign src = site.data.sources[page.repo] -%}
+{%- capture notes -%}
+<div class="note"><div class="note__label">Revision</div><p>{{ src.name }}<br><a href="{{ src.repo }}/tree/{{ src.rev }}">main @ {{ src.rev | slice: 0, 12 }}</a><br>audited {{ src.audited_on }}</p></div>
+{%- for n in page.notes %}{% include note.html label=n.label body=n.body %}{% endfor -%}
+{%- endcapture -%}
+{%- capture eyebrow %}<a href="{{ '/research/' | relative_url }}">Research</a> · Program {{ page.program }}{% endcapture -%}
+{% include pagehead.html eyebrow=eyebrow title=page.title lede=page.lede notes=notes %}
+<div class="wrap doc">
+  <div class="prose">
+{{ content }}
+  </div>
+</div>

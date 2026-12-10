@@ -1,0 +1,42 @@
+---
+title: About
+description: FZKML stands for Federated Zero-Knowledge Machine Learning, an open-source research project on what a verifier can establish about collaborative machine learning.
+permalink: /about/
+section: about
+---
+{%- capture notes %}{% include status-note.html %}{% endcapture -%}
+{% include pagehead.html eyebrow="About" title="A research organization that shows its working." lede="FZKML stands for Federated Zero-Knowledge Machine Learning. It is an open-source research project, organized in public repositories, that studies what a verifier can establish about a collaborative machine-learning computation under stated assumptions." notes=notes %}
+
+{% include section-start.html id="mission" eyebrow="Mission" title="Verifiable collaboration, stated modestly." %}
+<p>When several parties train or evaluate a model together, each relies on steps the others performed. The mission is to make those steps checkable by someone who did not perform them, and to be exact about the limits of each check.</p>
+<p>&ldquo;Built for trust&rdquo; is the principle behind the work. In practice it means that a reader can inspect what was checked, under which assumptions, and at what revision.</p>
+<p>&ldquo;A Collaborative Privacy OS for the age of AI&rdquo; is the category the project aims at. It is an ambition. The research described here does not yet deliver private training, certified security, production readiness or bare-metal compatibility.</p>
+{% include section-end.html %}
+
+{%- capture n %}{% include note.html label="Three stages" body="Hosted synthetic research is available today. Emulator work runs harness test stubs. The standalone OS is a roadmap." %}{% endcapture %}
+{% include section-start.html id="scope" eyebrow="Scope" title="What the work covers, and what it leaves out." %}
+<div class="grid" style="--min: 300px">
+  <div class="card card--plain"><p class="eyebrow">In scope</p><p>A deterministic local simulation of one training round on original synthetic fixtures.</p><p>Verification relations that name public inputs, private witnesses, numeric representation, trust assumptions and failure cases.</p><p>A research runtime for synthetic and pilot rounds across processes.</p><p>An operating-system project whose kernel currently links and halts.</p></div>
+  <div class="card card--plain"><p class="eyebrow eyebrow--rust">Out of scope today</p><p>Production training and production service.</p><p>Claims of differential privacy or robustness against malicious clients.</p><p>Reviewed cryptographic soundness, scalability and learning utility: untested.</p><p>Hardware compatibility: no hardware result exists.</p></div>
+</div>
+<p class="small">Sources: {% include src.html repo="protocol" path="docs/CHARTER.md" text="project charter" %} and {% include src.html repo="os" path="README.md" text="FZKML OS readme" %}.</p>
+{% include section-end.html notes=n %}
+
+{% include section-start.html id="identity" eyebrow="Open-source identity" title="Public sources, named responsibility." %}
+<div class="table-scroll" tabindex="0" role="region" aria-label="Open-source identity">
+<table>
+  <thead><tr><th scope="col">Aspect</th><th scope="col">What the record says</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Licence</th><td>Original code and engineering documentation are Apache-2.0, with path-specific exceptions.</td><td>{% include src.html repo="protocol" path="LICENSE-MAP.md" %}</td></tr>
+    <tr><th scope="row">Contributions</th><td>Developer Certificate of Origin 1.1 sign-off on every commit. No contributor licence agreement and no rights transfer.</td><td>{% include src.html repo="protocol" path="CONTRIBUTING.md" %}</td></tr>
+    <tr><th scope="row">Claims</th><td>Every scientific or security assertion gets a claim record before it is advertised as established. Negative results stay in the record.</td><td>{% include src.html repo="protocol" path="docs/CHARTER.md" %}</td></tr>
+    <tr><th scope="row">Releases</th><td>No version has been released.</td><td>{% include src.html repo="protocol" path="SECURITY.md" %}</td></tr>
+    <tr><th scope="row">Legal form</th><td>The public sources record no incorporation, nonprofit status or institutional affiliation. This site asserts none.</td><td>{% include src.html repo="protocol" path="MAINTAINERS.md" %}</td></tr>
+  </tbody>
+</table>
+</div>
+{% include section-end.html %}
+
+{% include section-start.html id="sites" eyebrow="Two sites" title="FZKML.org and FZKML.com." %}
+<p>FZKML.org is the home of the research organization: its programs, evidence, governance and ways to take part. <a href="{{ site.product_url }}">FZKML.com</a> presents the product direction. Each site keeps its own navigation; evidence records use the same layout on both.</p>
+{% include section-end.html %}

@@ -1,0 +1,11 @@
+# Sources: SECURITY.md in FZKML/fzkml and FZKML/fzkml-os.
+- topic: Supported versions
+  says: None released. Only the default branch is maintained, on a best-effort basis.
+- topic: Private route
+  says: Email to the founding maintainer at the address given in SECURITY.md, or GitHub's private report form for FZKML/fzkml.
+- topic: Response
+  says: Best effort. No turnaround is promised.
+- topic: Not yet verified
+  says: Maintainer receipt and access for the private report form has not been tested with a benign report.
+- topic: FZKML OS
+  says: Private vulnerability reporting was not enabled on 2026-12-08. Reports go through the FZKML/fzkml route.

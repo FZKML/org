@@ -1,0 +1,17 @@
+{%- assign r = include.record -%}
+{%- assign src = site.data.sources[r.repo] -%}
+<article class="record" aria-labelledby="{{ r.record_id | slugify }}-t">
+  <div class="record__meta">
+    <span class="record__id">{{ r.record_id }}</span>
+    {% include chip.html status=r.status %}
+    {%- if r.synthetic %} {% include chip.html status="synthetic" %}{% endif %}
+  </div>
+  <h3 id="{{ r.record_id | slugify }}-t">{{ r.title }}</h3>
+  <dl class="record__fields">
+    <div><dt>Claim</dt><dd>{{ r.claim }}</dd></div>
+    <div><dt>What was checked</dt><dd>{{ r.checked }}</dd></div>
+    <div><dt>Assumptions</dt><dd>{{ r.assumptions }}</dd></div>
+    <div><dt>Revision</dt><dd><a class="mono" href="{{ src.repo }}/tree/{{ src.rev }}">{{ src.name | split: "/" | last }}@{{ src.short }}</a><br>checked {{ r.checked_on }}</dd></div>
+  </dl>
+  <p class="strong-link" style="margin:0"><a href="{{ r.url | relative_url }}">Read record {{ r.record_id }}</a></p>
+</article>

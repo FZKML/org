@@ -1,0 +1,14 @@
+# Only roles with a public, consented record. Source: MAINTAINERS.md.
+- role: Founding maintainer
+  who: Guillaume Lauzier
+  account: guillaumelauzier
+  responsibilities: Routine review, release sign-off, conduct handling, vulnerability triage. Agreed to these roles on 2026-11-24.
+  status: checked
+- role: Independent domain reviewers
+  who: Not yet appointed
+  responsibilities: Approve security-sensitive changes and releases, independently of the author.
+  status: open
+- role: Contributors
+  who: Anyone, under the Developer Certificate of Origin
+  responsibilities: Propose issues and focused pull requests with validation evidence.
+  status_text: Open to all

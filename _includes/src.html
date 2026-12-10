@@ -1,0 +1,1 @@
+{%- assign r = site.data.sources[include.repo] -%}<a href="{% if include.tree %}{{ r.tree }}{% else %}{{ r.blob }}{% endif %}{{ include.path }}">{{ include.text | default: include.path }}</a>

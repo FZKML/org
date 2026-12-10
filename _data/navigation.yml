@@ -1,0 +1,18 @@
+primary:
+  - { title: Research, url: /research/, section: research }
+  - { title: Evidence, url: /evidence/, section: evidence }
+  - { title: Governance, url: /governance/, section: governance }
+  - { title: Participate, url: /participate/, section: participate }
+  - { title: About, url: /about/, section: about }
+footer:
+  - title: Organization
+    links:
+      - { title: About, url: /about/ }
+      - { title: Governance, url: /governance/ }
+      - { title: Participate, url: /participate/ }
+  - title: Research
+    links:
+      - { title: Programs, url: /research/ }
+      - { title: Protocol, url: /research/protocol/ }
+      - { title: Operating system, url: /research/os/ }
+      - { title: Evidence records, url: /evidence/ }
