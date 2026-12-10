@@ -1,4 +1,4 @@
-# Copied from specs/vectors/pilot-a1/manifest.json at fzkml@b61d7c34; 'result' is this site's own re-hash on 2026-12-10.
+# Copied from specs/vectors/pilot-a1/manifest.json at fzkml@b61d7c3; 'result' is this site's own re-hash on 2026-12-10.
 vector_set: pilot-a1-contribution-envelope-v1
 relation_id: 215c455bd9a1fa20c6873698a4edcbcc48fe747879bff5d158f026265a4dd83f
 profile_sha256: 66be16a24a95a7ad3799d0f5e41dd0b429833663f63c36c346072f80149fea87

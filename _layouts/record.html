@@ -4,8 +4,8 @@ layout: default
 {%- assign src = site.data.sources[page.repo] -%}
 {%- capture notes -%}
 <div class="chips">{% include chip.html status=page.status %}{% if page.synthetic %}{% include chip.html status="synthetic" %}{% endif %}</div>
-<div class="note"><div class="note__label">Revision</div><p>{{ src.name }}<br><a href="{{ src.repo }}/tree/{{ src.rev }}">{{ src.rev | slice: 0, 20 }}<br>{{ src.rev | slice: 20, 20 }}</a></p></div>
-{% include note.html label="Checked" body=page.environment %}
+<div class="note"><div class="note__label">Checked at revision</div><p><a href="{{ src.repo }}/tree/{{ src.rev }}">{{ src.name | split: "/" | last }}@{{ src.short }}</a><br>recorded {{ page.checked_on }}</p></div>
+{% include note.html label="Environment" body=page.environment %}
 {%- endcapture -%}
 {%- capture eyebrow %}<a href="{{ '/evidence/' | relative_url }}">Evidence record</a> · {{ page.record_id }}{% endcapture -%}
 {% include pagehead.html eyebrow=eyebrow title=page.title lede=page.summary notes=notes %}
@@ -18,6 +18,8 @@ layout: default
       <div><dt>Assumptions</dt><dd>{{ page.assumptions }}</dd></div>
       <div><dt>Revision</dt><dd><a class="mono" href="{{ src.repo }}/tree/{{ src.rev }}">{{ src.name | split: "/" | last }}@{{ src.short }}</a><br>checked {{ page.checked_on }}</dd></div>
     </dl>
+    <h2 id="output">Recorded output</h2>
+    <div class="slip-wrap">{% include slip.html record=page %}</div>
 {{ content }}
     {%- if page.not_established %}
     <h2 id="limits">What this record does not show</h2>

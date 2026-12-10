@@ -3,7 +3,7 @@
 protocol:
   name: FZKML/fzkml
   rev: b61d7c34571c4ecd7cd6971026c462001f6f684b
-  short: b61d7c34
+  short: b61d7c3
   audited_on: 2026-12-10
   repo: https://github.com/FZKML/fzkml
   blob: https://github.com/FZKML/fzkml/blob/b61d7c34571c4ecd7cd6971026c462001f6f684b/
@@ -13,7 +13,7 @@ protocol:
 os:
   name: FZKML/fzkml-os
   rev: de44e1d98a37eb71629df074492273cc420f1327
-  short: de44e1d9
+  short: de44e1d
   audited_on: 2026-12-10
   repo: https://github.com/FZKML/fzkml-os
   blob: https://github.com/FZKML/fzkml-os/blob/de44e1d98a37eb71629df074492273cc420f1327/
@@ -21,6 +21,6 @@ os:
   new_issue: https://github.com/FZKML/fzkml-os/issues/new/choose
 fixture_pin:
   rev: 780e723eda17f0198998748f124d0825c4a1d0cd
-  short: 780e723e
+  short: 780e723
   pinned_on: 2026-12-07
   files: 16

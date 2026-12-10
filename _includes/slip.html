@@ -1,0 +1,17 @@
+{%- assign r = include.record -%}
+<div class="slip">
+  <div class="slip__head"><span class="slip__label">{{ r.slip.label }}</span><span class="slip__status{% if r.status == 'pending' %} slip__status--pending{% endif %}">{{ r.slip.status }}</span></div>
+  <p class="slip__recorded">{{ r.slip.recorded }}</p>
+  <p class="slip__cmd">$ {{ r.slip.command }}</p>
+  <dl class="slip__rows">
+    {%- for row in r.slip.rows %}
+    <div><dt>{{ row.k }}</dt><dd>{% if row.strong %}<b>{{ row.v }}</b>{% else %}{{ row.v }}{% endif %}{% if row.ref %}<span class="ref" aria-label="see note {{ row.ref }}">{{ row.ref }}</span>{% endif %}</dd></div>
+    {%- endfor %}
+    <div class="slip__exit"><dt>{{ r.slip.result_label | default: "exit status" }}</dt><dd>{{ r.slip.result }}</dd></div>
+  </dl>
+  <ol class="slip__notes">
+    {%- for n in r.slip.notes %}
+    <li><span class="ref" aria-hidden="true">{{ forloop.index }}</span><span>{{ n }}</span></li>
+    {%- endfor %}
+  </ol>
+</div>

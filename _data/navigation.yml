@@ -5,14 +5,18 @@ primary:
   - { title: Participate, url: /participate/, section: participate }
   - { title: About, url: /about/, section: about }
 footer:
-  - title: Organization
+  - title: Site
     links:
-      - { title: About, url: /about/ }
+      - { title: Research, url: /research/ }
+      - { title: Evidence, url: /evidence/ }
       - { title: Governance, url: /governance/ }
       - { title: Participate, url: /participate/ }
-  - title: Research
+      - { title: About, url: /about/ }
+  - title: Source
     links:
-      - { title: Programs, url: /research/ }
-      - { title: Protocol, url: /research/protocol/ }
-      - { title: Operating system, url: /research/os/ }
-      - { title: Evidence records, url: /evidence/ }
+      - { title: FZKML/fzkml, url: "https://github.com/FZKML/fzkml", external: true }
+      - { title: FZKML/fzkml-os, url: "https://github.com/FZKML/fzkml-os", external: true }
+      - { title: Security reporting, url: "/participate/#security" }
+  - title: Product
+    links:
+      - { title: FZKML.com, url: "https://fzkml.com/", external: true }

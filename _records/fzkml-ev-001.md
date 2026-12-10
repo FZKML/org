@@ -21,6 +21,23 @@ sources:
   - { repo: protocol, path: specs/vectors/pilot-a1/manifest.json, note: "the 13 digests, the eight vectors and the limitations" }
   - { repo: protocol, path: crates/fzkml-core/tests/verify_cli.rs, note: "the check the manifest names" }
   - { repo: os, path: fixtures/pilot-a1/PIN, note: "the downstream pin of the same vector set" }
+slip:
+  label: VECTOR SET CHECK
+  status: REPRODUCED &middot; SYNTHETIC
+  recorded: Recorded from a local run of the manifest&rsquo;s own check at fzkml@b61d7c3 on 2026-12-10. Synthetic fixture inputs.
+  command: cargo test --release --locked -p fzkml-core --test verify_cli
+  rows:
+    - { k: files listed, v: "13" }
+    - { k: digests matching, v: "13", strong: true, ref: 1 }
+    - { k: tests passed, v: "10", strong: true }
+    - { k: tests failed, v: "0" }
+    - { k: tests ignored, v: "1", ref: 2 }
+    - { k: keys, v: local research setup, ref: 3 }
+  result: 0 &middot; passed
+  notes:
+    - A match means the listed files are intact. Nothing more.
+    - The ignored test is the vector generator, which is meant to stay ignored.
+    - Whoever generated the keys could forge proofs.
 ---
 
 ## Re-run the check yourself

@@ -37,7 +37,7 @@ notes:
 | **Stubs boot, with failure and timeout cases** | {% include src.html repo="os" path="tools/ci/os-qemu.sh" %} | Four named cases, each with an expected outcome and an evidence record. |
 | **Fixtures are checked on a host** | {% include src.html repo="os" path="tools/porting/verifier-probe/tests/pilot_a1.rs" text="verifier-probe/tests/pilot_a1.rs" %} | `proofs_fail_under_another_parent_or_key` and four further tests. |
 | **Kernel and hardware results are pending** | {% include src.html repo="os" path="docs/hardware/test-matrix.md" %} | “Records read: 0”. The file is generated from evidence records and cannot be marked by hand. |
-| **Fixtures come from a pinned upstream commit** | {% include src.html repo="os" path="fixtures/pilot-a1/PIN" %} | `commit=780e723e…`, `pinned_on=2026-12-07`, `vector_count=8`. |
+| **Fixtures come from a pinned upstream commit** | {% include src.html repo="os" path="fixtures/pilot-a1/PIN" %} | `commit=780e723…`, `pinned_on=2026-12-07`, `vector_count=8`. |
 
 </div>
 

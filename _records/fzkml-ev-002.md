@@ -21,6 +21,26 @@ limits_note: These four points are taken from the auditor guide. An accepted rec
 sources:
   - { repo: protocol, path: docs/AUDITOR-GUIDE-PILOT-A1.md, note: "the steps, expected outputs and limits" }
   - { repo: protocol, path: crates/fzkml-core/src/bin/fzkml-verify.rs, note: "the verifier and its exit codes" }
+slip:
+  label: ROUND RECEIPT CHECK
+  status: REPRODUCED &middot; SYNTHETIC
+  recorded: Recorded from a local run of the Auditor guide, steps 1 to 3, at fzkml@b61d7c3 on 2026-12-10. Synthetic fixture inputs.
+  command: fzkml-verify receipt receipt.json --trust anchors.json
+  rows:
+    - { k: accepted, v: "true", strong: true, ref: 1 }
+    - { k: model, v: "9", strong: true }
+    - { k: weighted_sum, v: "36", strong: true }
+    - { k: denominator, v: "4", strong: true }
+    - { k: profile, v: pilot-a1, strong: true }
+    - { k: release_id, v: "1ac0d430&hellip;16567bc5" }
+    - { k: run_id, v: "4ac61670&hellip;f58bc371" }
+    - { k: trust anchors, v: supplied by the operator, ref: 2 }
+    - { k: changed receipt, v: "exit 3 &middot; release-certificate-mismatch" }
+  result: 0 &middot; accepted
+  notes:
+    - "Accepted means: consistent with the supplied anchors. Nothing more."
+    - Whether those anchors carry authority is established separately.
+    - "Outside the proof: input truthfulness, setup, a single authority&rsquo;s history."
 ---
 
 ## Re-run the check yourself

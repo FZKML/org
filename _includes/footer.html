@@ -1,32 +1,20 @@
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="site-footer__cols">
-      <div>
-        <div class="site-footer__brand">{% include mark.svg size=28 ring="#8DE3CA" teeth="#F3F0E8" %}<span>FZKML</span></div>
-        <p>Federated Zero-Knowledge Machine Learning. An open research organization. Research prototype; not audited.</p>
-      </div>
-      {%- for col in site.data.navigation.footer %}
-      <nav aria-label="{{ col.title }}">
-        <h2>{{ col.title }}</h2>
-        <ul>
-          {%- for l in col.links %}
-          <li><a href="{{ l.url | relative_url }}">{{ l.title }}</a></li>
-          {%- endfor %}
-        </ul>
-      </nav>
-      {%- endfor %}
-      <nav aria-label="Elsewhere">
-        <h2>Elsewhere</h2>
-        <ul>
-          <li><a href="{{ site.github_org }}">FZKML on GitHub</a></li>
-          <li><a href="{{ '/participate/#security' | relative_url }}">Report a vulnerability privately</a></li>
-          <li><a href="{{ site.product_url }}">Product: FZKML.com</a></li>
-        </ul>
-      </nav>
+  <div class="wrap site-footer__cols">
+    <div class="site-footer__about">
+      <div class="site-footer__brand">{% include mark.svg size=26 color="#8DE3CA" %}<span>FZKML</span></div>
+      <p>Federated Zero-Knowledge Machine Learning. An open research organization. A research prototype: synthetic inputs, no external audit, no production claim.</p>
+      <p class="site-footer__cite">Claims on this site cite fzkml@{{ site.data.sources.protocol.short }} and fzkml-os@{{ site.data.sources.os.short }}.</p>
     </div>
-    <div class="site-footer__base">
-      <span>Claims on this site cite fzkml@{{ site.data.sources.protocol.short }} and fzkml-os@{{ site.data.sources.os.short }}</span>
-      <span>No trackers. No third-party requests. Apache-2.0 sources.</span>
-    </div>
+    {%- for col in site.data.navigation.footer %}
+    <nav aria-label="{{ col.title }}">
+      <h2>{{ col.title }}</h2>
+      <ul>
+        {%- for l in col.links %}
+        <li><a href="{% if l.external %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}">{{ l.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- endfor %}
   </div>
+  <div class="wrap site-footer__base">No trackers &middot; no third-party requests &middot; no live telemetry &middot; this site never asks for your data.</div>
 </footer>

@@ -22,6 +22,21 @@ sources:
   - { repo: os, path: evidence/README.md, note: "how records are stored and when one fills a cell" }
   - { repo: os, path: kernel/src/main.rs, note: "the kernel entry point, which halts" }
   - { repo: os, path: tools/ci/os-qemu.sh, note: "the four test-stub cases the harness runs" }
+slip:
+  label: TEST MATRIX READING
+  status: PENDING &middot; NO RESULT
+  recorded: Read from the generated test matrix at fzkml-os@de44e1d on 2026-12-10. Nothing was executed.
+  command: grep -n "Records read" docs/hardware/test-matrix.md
+  rows:
+    - { k: records read, v: "0", strong: true }
+    - { k: mandatory boot-test rows, v: "12" }
+    - { k: cells with a kernel result, v: "0", strong: true, ref: 1 }
+    - { k: hardware records, v: "0", ref: 2 }
+  result_label: status
+  result: pending &middot; no result
+  notes:
+    - Test-stub runs never fill a cell.
+    - A QEMU result is never reported as a hardware result.
 ---
 
 ## Read it yourself
