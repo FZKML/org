@@ -6,6 +6,7 @@ layout: default
 <div class="chips">{% include chip.html status=page.status %}{% if page.synthetic %}{% include chip.html status="synthetic" %}{% endif %}</div>
 <div class="note"><div class="note__label">Checked at revision</div><p><a href="{{ src.repo }}/tree/{{ src.rev }}">{{ src.name | split: "/" | last }}@{{ src.short }}</a><br>recorded {{ page.checked_on }}</p></div>
 {% include note.html label="Environment" body=page.environment %}
+{%- if page.product %}<div class="note"><div class="note__label">On FZKML.com</div><p><a href="{{ site.product_url }}{{ page.product.path }}">{{ page.product.label }} &#8599;</a></p></div>{% endif -%}
 {%- endcapture -%}
 {%- capture eyebrow %}<a href="{{ '/evidence/' | relative_url }}">Evidence record</a> · {{ page.record_id }}{% endcapture -%}
 {% include pagehead.html eyebrow=eyebrow title=page.title lede=page.summary notes=notes %}

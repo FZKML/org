@@ -38,6 +38,9 @@ slip:
     - A match means the listed files are intact. Nothing more.
     - The ignored test is the vector generator, which is meant to stay ignored.
     - Whoever generated the keys could forge proofs.
+product:
+  path: architecture/#hosted-protocol
+  label: "Architecture: the hosted protocol"
 ---
 
 ## Re-run the check yourself

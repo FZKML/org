@@ -41,6 +41,9 @@ slip:
     - "Accepted means: consistent with the supplied anchors. Nothing more."
     - Whether those anchors carry authority is established separately.
     - "Outside the proof: input truthfulness, setup, a single authority&rsquo;s history."
+product:
+  path: verify/
+  label: "Verify: a guided reading of this receipt"
 ---
 
 ## Re-run the check yourself
